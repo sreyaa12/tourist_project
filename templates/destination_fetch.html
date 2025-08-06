@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="content-wrapper">
+  <div class="row">
+    <div class="col-md-8 grid-margin stretch-card mx-auto">
+      <div class="card">
+        <div class="card-body">
+          {% if destination %}
+            <h3>{{ destination.place_name }}</h3>
+            <p><strong>Weather:</strong> {{ destination.weather }}</p>
+            <p><strong>State:</strong> {{ destination.state }}</p>
+            <p><strong>District:</strong> {{ destination.district }}</p>
+            <p><strong>Description:</strong></p>
+            <ul>
+              {% for line in description_lines %}
+                {% if line.strip %}
+                  <li>{{ line }}</li>
+                {% endif %}
+              {% endfor %}
+            </ul>
+            <p><strong>Map:</strong> <a href="{{ destination.google_map_link }}" target="_blank">Open in Google Maps</a></p>
+            <img src="{{ destination.image }}" class="img-fluid mt-3" alt="Image" />
+            <br><br>
+            <a href="{% url 'index' %}" class="btn btn-secondary mt-3">Back to Dashboard</a>
+          {% else %}
+            <p class="text-danger">Destination not found.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

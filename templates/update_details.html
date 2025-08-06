@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="page-header">
+  <h3 class="page-title">
+    <span class="page-title-icon bg-gradient-info text-white me-2">
+      <i class="mdi mdi-information-outline"></i>
+    </span> Destination Preview
+  </h3>
+</div>
+
+<div class="row">
+  <div class="col-md-12 grid-margin">
+    <div class="card">
+      <div class="card-body">
+        {% if destination %}
+          <h4 class="card-title">{{ destination.place_name }}</h4>
+          <p><strong>Weather:</strong> {{ destination.weather }}</p>
+          <p><strong>Location:</strong> {{ destination.state }}, {{ destination.district }}</p>
+          <p><strong>Map:</strong> <a href="{{ destination.google_map_link }}" target="_blank">View on Google Maps</a></p>
+          <h5>Description</h5>
+          <ul>
+            {% for line in details %}
+              {% if line.strip %}
+                <li>{{ line }}</li>
+              {% endif %}
+            {% endfor %}
+          </ul>
+          <img src="{{ destination.image }}" class="img-fluid mt-3" style="max-height: 200px;" alt="Image" />
+          <a href="/update-destination/{{ destination.id }}/" class="btn btn-gradient-primary mt-4">Edit Destination</a>
+        {% else %}
+          <p class="text-danger">Destination not found.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
